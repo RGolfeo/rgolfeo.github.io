@@ -11,11 +11,13 @@ import { profile } from '@/data/profile'
  * earns a green check; the headline is written by the same progress, one word
  * rising per stretch of cable.
  *
- *   Ignition  0.00-0.30  nodes and cables draw in
- *   Run       0.30-1.90  the execution streams the cables; nodes succeed as it
+ * About 1.5 seconds in all, once per tab, and any click or key skips it.
+ *
+ *   Ignition  0.00-0.14  nodes and cables draw in
+ *   Run       0.14-0.84  the execution streams the cables; nodes succeed as it
  *                        passes; words mask-reveal on the same progress value
- *   Lock      1.90-2.25  the last node succeeds, the status flips to done
- *   Handoff   2.25-3.15  the canvas falls away, the headline FLIES onto the
+ *   Lock      0.84-0.96  the last node succeeds, the status flips to done
+ *   Handoff   0.96-1.48  the canvas falls away, the headline FLIES onto the
  *                        real `.home__title` rect at scale 1, and the page
  *                        assembles around it
  *
@@ -30,10 +32,10 @@ import { profile } from '@/data/profile'
 
 const WORDS = `${profile.displayName.line1} ${profile.displayName.line2}`.split(' ')
 
-const IGNITE_MS = 300
-const RUN_MS = 1600
-const LOCK_MS = 350
-const FLY_MS = 900
+const IGNITE_MS = 140
+const RUN_MS = 700
+const LOCK_MS = 120
+const FLY_MS = 520
 
 /** Design units for the canvas, before the shared scale is applied. */
 const NODE = 40
@@ -55,8 +57,21 @@ const STEPS = [
   { label: 'Call booked', trigger: false, d: 'M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12M16 3v4M8 3v4M4 11h16M9 16l2 2l4 -4' },
 ] as const
 
+// Once per tab: a visitor coming back to Home, or reloading, goes straight in.
+const SEEN_KEY = 'intro-seen'
+const seen = (() => {
+  try {
+    if (sessionStorage.getItem(SEEN_KEY)) return true
+    if (window.location.pathname === '/') sessionStorage.setItem(SEEN_KEY, '1')
+  } catch {
+    /* private mode - the intro just plays again */
+  }
+  return false
+})()
+
 const shouldRun =
   typeof window !== 'undefined' &&
+  !seen &&
   !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
   window.location.pathname === '/'
 
@@ -291,7 +306,7 @@ export default function IntroOverlay() {
               play(
                 g.inner,
                 [{ transform: 'translateY(132%)' }, { transform: 'translateY(0)' }],
-                { duration: 760, easing: EASE_OUT },
+                { duration: 340, easing: EASE_OUT },
               )
             }
           }
@@ -344,10 +359,21 @@ export default function IntroOverlay() {
       setGone(true)
     }
 
+    const skip = () => {
+      cancelled = true
+      release()
+      releaseHead()
+      setGone(true)
+    }
+    window.addEventListener('pointerdown', skip, { once: true })
+    window.addEventListener('keydown', skip, { once: true })
+
     void run()
 
     return () => {
       cancelled = true
+      window.removeEventListener('pointerdown', skip)
+      window.removeEventListener('keydown', skip)
       cancelAnimationFrame(raf)
       timers.forEach(clearTimeout)
       anims.forEach((a) => a.cancel())

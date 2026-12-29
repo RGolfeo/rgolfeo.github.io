@@ -7,7 +7,7 @@ import Autopilot, { TOOLS } from '@/components/Autopilot'
  * ServicesGrid - the Services view on one glass sheet.
  *
  * Three bands, top to bottom: your three-step method (on a dark plate so it
- * is the first thing the eye lands on), the five services as cards that carry
+ * is the first thing the eye lands on), the six services as cards that carry
  * the marks of what each one is built with, and the live automation demo
  * scaled into whatever height is left. Same object language as Home and
  * Projects: the glass, the bento card, plated marks, orange for the index
@@ -61,6 +61,7 @@ const GHL = '/icons/gohighlevel.png'
 const GWS = '/icons/googleworkspace.svg'
 const ZOOM = '/icons/zoom.svg'
 const SLACK = '/icons/ai/slack-color.svg'
+const FACEBOOK = '/icons/facebook.svg'
 const LOOM = '/icons/loom.svg'
 
 type Service = {
@@ -91,6 +92,14 @@ const SERVICES: Service[] = [
   },
   {
     index: '03',
+    title: 'Social media & video editing',
+    description: 'Your pages kept active: posts prepared, published, and backed by short, clean video edits.',
+    chip: 'Stay visible',
+    logos: [FACEBOOK, CANVA],
+    bullets: ['Content posting on Instagram and Facebook', 'Post graphics and captions', 'Short video edits for social'],
+  },
+  {
+    index: '04',
     title: 'CRM, trackers & reporting',
     description: 'Clean records, accurate statuses, and updates your team can read at a glance.',
     chip: 'Know what happens next',
@@ -98,7 +107,7 @@ const SERVICES: Service[] = [
     bullets: ['Pipeline stages kept current', 'Lead scoring and prioritization', 'Daily start and end reports'],
   },
   {
-    index: '04',
+    index: '05',
     title: 'Healthcare admin & credentialing',
     description: 'Support for credentialing teams: provider records, verifications, and application follow-ups.',
     chip: 'Keep providers moving',
@@ -106,7 +115,7 @@ const SERVICES: Service[] = [
     bullets: ['CAQH profile and NPI lookups', 'License checks and tracking logs', 'Payer application status follow-ups'],
   },
   {
-    index: '05',
+    index: '06',
     title: 'Admin & customer support',
     description: 'Inbox, calendar, and customer replies handled with seven years of US customer-support habits.',
     chip: 'Protect your time',
@@ -181,10 +190,10 @@ export default function ServicesGrid() {
           </ol>
         </div>
 
-        {/* Five cards, each carrying the marks of what it is built with. */}
+        {/* Six cards, each carrying the marks of what it is built with. */}
         <div className="sgrid__offers">
           <div className="sgrid__offers-head">
-            <h2 className="sgrid__offers-title">Five ways I can help.</h2>
+            <h2 className="sgrid__offers-title">Six ways I can help.</h2>
             <p className="sgrid__offers-sub">Start with one. Add more as your team grows.</p>
           </div>
           <ul className="bento sgrid__services" role="list">
@@ -193,7 +202,7 @@ export default function ServicesGrid() {
                 <span className="bento__head">
                   <span className="sgrid__service-top">
                     <Marks logos={s.logos} />
-                    <span className="sgrid__service-index" aria-hidden="true">{s.index} / 05</span>
+                    <span className="sgrid__service-index" aria-hidden="true">{s.index} / 06</span>
                   </span>
                   <span className="bento__title">{s.title}</span>
                   <span className="bento__desc">{s.description}</span>

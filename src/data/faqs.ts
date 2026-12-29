@@ -9,7 +9,7 @@ export type QA = { q: string; a: string }
 export const FAQS: QA[] = [
   {
     q: 'What do you do?',
-    a: 'I am a virtual assistant for founders and lean US teams: lead generation and outreach, CRM and reporting, healthcare credentialing support, and everyday admin and customer support.',
+    a: 'I am a virtual assistant for founders and lean US teams: lead generation and outreach, social media and video editing, CRM and reporting, healthcare credentialing support, and everyday admin and customer support.',
   },
   {
     q: 'How fast can you start?',

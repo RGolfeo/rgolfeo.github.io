@@ -33,7 +33,7 @@ export default function ContactGrid() {
   // error is already showing.
   const [shake, setShake] = useState(0)
   // One question open at a time so the plate never grows past the form.
-  const [openFaq, setOpenFaq] = useState<number | null>(0)
+  const [openFaq, setOpenFaq] = useState<number | null>(() => (window.innerHeight < 820 && window.innerWidth >= 1100 ? null : 0))
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -64,7 +64,7 @@ export default function ContactGrid() {
           Let's keep the work moving.
         </h1>
         <p className="pgrid__lede">
-          Tell me what your team needs help with: leads, outreach, healthcare admin, or day-to-day support. I reply within one business day.
+          Tell me what your team needs: leads, outreach, social media, healthcare admin, or day-to-day support. I reply within one business day.
         </p>
       </header>
 

@@ -1,7 +1,7 @@
 /* ============================================
    SERVICES - one glass sheet
    Head, then the glass with three bands: the three-step method on a dark plate,
-   the five service cards with their marks, and the booking workflow scaled
+   the six service cards with their marks, and the booking workflow scaled
    below. The page scrolls: every card shows all of its bullets.
    ============================================ */
 /* The workflow section carries data-reveal for the scrolling views; nothing
@@ -230,12 +230,12 @@
 }
 @media (min-width: 1100px) {
   .sgrid__services {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: none;
   }
 }
 .sgrid__service { list-style: none; }
-/* Every row lines up across the five cards: the description and each bullet
+/* Every row lines up across the cards: the description and each bullet
    reserve two lines whether they need them or not. */
 .sgrid__service .bento__desc { min-height: calc(2 * 1.4em); }
 .sgrid__service-top {

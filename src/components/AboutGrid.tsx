@@ -26,6 +26,7 @@ const GHL = { src: '/icons/gohighlevel.png', name: 'GoHighLevel' }
 const GWS = { src: '/icons/googleworkspace.svg', name: 'Google Workspace' }
 const ZOOM = { src: '/icons/zoom.svg', name: 'Zoom' }
 const SLACK = { src: '/icons/ai/slack-color.svg', name: 'Slack' }
+const FACEBOOK = { src: '/icons/facebook.svg', name: 'Facebook' }
 const LOOM = { src: '/icons/loom.svg', name: 'Loom' }
 const CLAUDE = { src: '/icons/ai/claude-color.svg', name: 'Claude' }
 
@@ -43,16 +44,21 @@ const CAPABILITIES: Capability[] = [
   },
   {
     index: '02',
+    title: 'Social media & video editing',
+    marks: [FACEBOOK, CANVA],
+  },
+  {
+    index: '03',
     title: 'CRM, trackers & reporting',
     marks: [GHL, SHEETS, GWS, CLAUDE],
   },
   {
-    index: '03',
+    index: '04',
     title: 'Healthcare admin & credentialing',
     marks: [SHEETS, OUTLOOK, ZOOM],
   },
   {
-    index: '04',
+    index: '05',
     title: 'Admin & customer support',
     marks: [GWS, ZOOM, SLACK, LOOM],
   },

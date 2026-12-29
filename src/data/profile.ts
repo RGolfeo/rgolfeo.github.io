@@ -65,7 +65,7 @@ export const profile: Profile = {
   // Keep it short: two halves, 5-8 words total.
   displayName: { line1: 'You grow the business.', line2: 'I keep it moving.' },
   hero: {
-    body: 'Your remote right hand for lead generation, outreach, CRM, and the admin that slows you down. Seven years with US clients, working your hours.',
+    body: 'Your remote right hand for lead generation, outreach, social media, and the admin that slows you down. Seven years with US clients, working your hours.',
     portraitSrc: '/avatar.webp',
     portraitAlt: 'Ryan Golfeo in a professional workspace',
   },

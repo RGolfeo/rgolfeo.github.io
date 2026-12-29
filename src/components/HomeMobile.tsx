@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { SealCheck, CaretRight, Stack, Coffee } from '@/components/slab'
 import { profile } from '@/data/profile'
+import { REVIEWS } from '@/data/reviews'
+import ReviewCard from './ReviewCard'
 import QuickMenu from './QuickMenu'
 
 /**
@@ -48,7 +50,7 @@ export function HomeStats() {
 
 const TILES = [
   { n: '01', label: 'Projects', to: '/projects', title: 'Work you can inspect.', desc: 'Real dashboards, pipelines, and SOPs, details hidden.', img: '/proof/dashboard.svg' },
-  { n: '02', label: 'Services', to: '/services', title: 'Five ways I can help.', desc: 'Leads, outreach, CRM, healthcare admin, and support.', Icon: Stack },
+  { n: '02', label: 'Services', to: '/services', title: 'Six ways I can help.', desc: 'Leads, outreach, social media, CRM, healthcare admin, and support.', Icon: Stack },
   { n: '03', label: 'Showcase', to: '/showcase', title: 'Spin through the work.', desc: 'A 3D reel of real client screens, details hidden.', Icon: Coffee, accent: true },
   { n: '04', label: 'Track record', to: '/track-record', title: 'New to freelance, not to clients.', desc: 'Where I have worked and what I did.', img: '/proof/linkedin.svg' },
   { n: '05', label: 'About', to: '/about', title: `Hi, I'm ${profile.firstName}.`, desc: 'Seven years of US client work, now freelance.', img: profile.avatarSrc },
@@ -78,6 +80,15 @@ export function HomeExplore() {
           </li>
         ))}
       </ul>
+
+      {REVIEWS.length > 0 && (
+        <section className="hreview" aria-label="Client review">
+          <div className="hsec">
+            <h2 className="hsec__title">What clients say</h2>
+          </div>
+          <ReviewCard review={REVIEWS[0]} />
+        </section>
+      )}
 
       {/* A header that links carries its chevron on the title itself. */}
       <div className="hsec">

@@ -9,6 +9,7 @@ import AccessMenu from '@/components/AccessMenu'
 import { motionReduced } from '@/lib/a11y'
 import { useLenis, SCROLLER_ID } from '@/hooks/useLenis'
 import { useIsPhone } from '@/hooks/useMediaQuery'
+import { REVIEWS } from '@/data/reviews'
 import { getPerfTier, watchFrameHealth, PERF_TIER_EVENT } from '@/lib/perf'
 
 // Lazy-load HeroCanvas so the 118KB Three.js bundle is fetched only
@@ -30,8 +31,11 @@ const HeroCanvas = lazy(() => import('@/components/HeroCanvasV2'))
 export default function App() {
   useLenis()
 
-  const { pathname } = useLocation()
-  const FIXED_ROUTES = ['/', '/projects', '/track-record', '/testimonials', '/about', '/contact']
+  const { pathname: rawPath } = useLocation()
+  const pathname = rawPath.replace(/(.)\/+$/, '$1')
+  const FIXED_ROUTES = ['/', '/projects', '/about', '/contact', ...(REVIEWS.length ? [] : ['/track-record', '/testimonials'])]
+  // The review link is one short job: no tab bar over the form on phones.
+  const isReview = pathname === '/review'
   const isFixed = FIXED_ROUTES.includes(pathname)
   // Below the shell breakpoint the rail is gone: a bottom tab bar navigates,
   // the QuickMenu (theme + accessibility) floats top-right on every page but
@@ -116,7 +120,7 @@ export default function App() {
           </Suspense>
         </main>
       </div>
-      {phone && <TabBar />}
+      {phone && !isReview && <TabBar />}
       <AccessMenu />
     </>
   )

@@ -8,12 +8,21 @@ import { restorePerfTier } from '@/lib/perf'
 import { restorePrefs } from '@/lib/a11y'
 
 // Every route but Home is its own chunk: the first visit only pays for Home.
-const ProjectsView = lazy(() => import('@/views/ProjectsView'))
-const ServicesView = lazy(() => import('@/views/ServicesView'))
-const ShowcaseView = lazy(() => import('@/views/ShowcaseView'))
-const TestimonialsGrid = lazy(() => import('@/components/TestimonialsGrid'))
-const AboutGrid = lazy(() => import('@/components/AboutGrid'))
-const ContactGrid = lazy(() => import('@/components/ContactGrid'))
+const pages = {
+  ProjectsView: () => import('@/views/ProjectsView'),
+  ServicesView: () => import('@/views/ServicesView'),
+  ShowcaseView: () => import('@/views/ShowcaseView'),
+  TestimonialsGrid: () => import('@/components/TestimonialsGrid'),
+  AboutGrid: () => import('@/components/AboutGrid'),
+  ContactGrid: () => import('@/components/ContactGrid'),
+}
+const ProjectsView = lazy(pages.ProjectsView)
+const ServicesView = lazy(pages.ServicesView)
+const ShowcaseView = lazy(pages.ShowcaseView)
+const TestimonialsGrid = lazy(pages.TestimonialsGrid)
+const AboutGrid = lazy(pages.AboutGrid)
+const ContactGrid = lazy(pages.ContactGrid)
+const ReviewPage = lazy(() => import('@/components/ReviewPage'))
 const Privacy = lazy(() => import('@/components/Privacy'))
 const ToS = lazy(() => import('@/components/ToS'))
 const ThankYou = lazy(() => import('@/components/ThankYou'))
@@ -48,6 +57,19 @@ import './styles/mobile-pass.css'
 // Last: the perf tiers only ever turn things OFF, so they must win.
 import './styles/perf.css'
 import './styles/polish.css'
+import './styles/reviews.css'
+
+// Once the first page is up, quietly fetch the others so a click on the menu
+// shows the page straight away. Skipped when the visitor is saving data.
+window.addEventListener(
+  'load',
+  () => {
+    const net = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+    if (net?.saveData) return
+    window.setTimeout(() => Object.values(pages).forEach((load) => void load().catch(() => {})), 1200)
+  },
+  { once: true },
+)
 
 // Re-apply this tab's performance verdict before the first paint, so a
 // downgraded visitor never sees the expensive layers flash back on reload.
@@ -73,6 +95,8 @@ createRoot(container).render(
           <Route path="/testimonials" element={<TestimonialsGrid />} />
           <Route path="/about" element={<AboutGrid />} />
           <Route path="/contact" element={<ContactGrid />} />
+          {/* Not in the menu: the link Ryan sends a client after a project. */}
+          <Route path="/review" element={<ReviewPage />} />
         </Route>
         {/* Standalone pages: their own layout, no rail, document scroll. */}
         <Route path="/privacy" element={<Suspense fallback={null}><Privacy /></Suspense>} />

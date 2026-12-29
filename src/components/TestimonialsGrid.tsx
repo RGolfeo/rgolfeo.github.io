@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Gauge, Robot, Code, ArrowUpRight, CalendarCheck, ArrowsOut } from '@/components/slab'
 import type { Icon } from '@/components/slab'
+import { REVIEWS } from '@/data/reviews'
+import ReviewCard from '@/components/ReviewCard'
 import { callHref, callIsExternal } from '@/lib/booking'
 
 /**
@@ -12,8 +14,8 @@ import { callHref, callIsExternal } from '@/lib/booking'
  * work (real structure and real totals, private names hidden), the places he
  * has done client work, and an open offer to start with a trial task.
  *
- * When a client review arrives, add it as a row in CLIENTS (a `quote` field
- * renders above the description) or restore a video on the stage.
+ * Client reviews live in src/data/reviews.ts. With at least one there, the page
+ * opens with them and scrolls; until then it is a fixed viewport.
  */
 
 type Proof = {
@@ -95,7 +97,7 @@ export default function TestimonialsGrid() {
   const proof = PROOFS[active]
 
   return (
-    <section className="pgrid tgrid trk" aria-labelledby="track-title">
+    <section className={`pgrid tgrid trk${REVIEWS.length ? ' has-reviews' : ''}`} aria-labelledby="track-title">
       <header className="pgrid__head">
         <span className="pgrid__eyebrow">Track record</span>
         <h1 className="pgrid__title" id="track-title">
@@ -105,6 +107,17 @@ export default function TestimonialsGrid() {
           Seven years of US client work before freelancing, and the work I do now, with private details hidden.
         </p>
       </header>
+
+      {REVIEWS.length > 0 && (
+        <div className="rv-band">
+          <div className="rv-band__head">
+            <h2>What clients say.</h2>
+          </div>
+          <div className="rv-band__list">
+            {REVIEWS.map((r, i) => <ReviewCard key={i} review={r} />)}
+          </div>
+        </div>
+      )}
 
       <div className="home__glass tgrid__glass">
         {/* Left: the proof viewer. */}
@@ -188,7 +201,7 @@ export default function TestimonialsGrid() {
           <div className="trk__cta">
             <div className="trk__cta-copy">
               <h2 className="trk__cta-title">Try me on a real task.</h2>
-              <p>Reviews take time to collect. Until then, start with a short trial task and judge the work yourself.</p>
+              <p>Start with a short trial task and judge the work yourself.</p>
             </div>
             <div className="trk__cta-actions">
               <Link className="trk__btn trk__btn--primary" to="/contact">
@@ -205,6 +218,9 @@ export default function TestimonialsGrid() {
               </a>
             </div>
           </div>
+          <p className="trk__leave">
+            Worked with me? <Link to="/review">Leave a review</Link>
+          </p>
         </div>
       </div>
     </section>
