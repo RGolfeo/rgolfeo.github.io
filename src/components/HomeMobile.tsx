@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { SealCheck, CaretRight, Stack, Coffee } from '@/components/slab'
+import { SealCheck, CaretRight, Stack, Coffee, Star } from '@/components/slab'
 import { profile } from '@/data/profile'
 import { REVIEWS } from '@/data/reviews'
 import ReviewCard from './ReviewCard'
@@ -53,7 +53,8 @@ const TILES = [
   { n: '02', label: 'Services', to: '/services', title: 'Six ways I can help.', desc: 'Leads, outreach, social media, CRM, healthcare admin, and support.', Icon: Stack },
   { n: '03', label: 'Showcase', to: '/showcase', title: 'Spin through the work.', desc: 'A 3D reel of real client screens, details hidden.', Icon: Coffee, accent: true },
   { n: '04', label: 'Track record', to: '/track-record', title: 'New to freelance, not to clients.', desc: 'Where I have worked and what I did.', img: '/proof/linkedin.svg' },
-  { n: '05', label: 'About', to: '/about', title: `Hi, I'm ${profile.firstName}.`, desc: 'Seven years of US client work, now freelance.', img: profile.avatarSrc },
+  { n: '05', label: 'Reviews', to: '/reviews', title: 'What clients say.', desc: 'Read reviews, or leave your own.', Icon: Star },
+  { n: '06', label: 'About', to: '/about', title: `Hi, I'm ${profile.firstName}.`, desc: 'Seven years of US client work, now freelance.', img: profile.avatarSrc },
 ] as const
 
 export function HomeExplore() {
@@ -81,14 +82,24 @@ export function HomeExplore() {
         ))}
       </ul>
 
-      {REVIEWS.length > 0 && (
-        <section className="hreview" aria-label="Client review">
+      <section className="hreview" aria-label="Client reviews">
           <div className="hsec">
-            <h2 className="hsec__title">What clients say</h2>
+            <h2 className="hsec__title">
+              <Link to="/reviews" className="hsec__link">
+                {REVIEWS.length > 0 ? 'What clients say' : 'Reviews'}
+                <CaretRight size={16} weight="bold" aria-hidden="true" />
+              </Link>
+            </h2>
           </div>
-          <ReviewCard review={REVIEWS[0]} />
+          {REVIEWS.length > 0 ? (
+            <ReviewCard review={REVIEWS[0]} />
+          ) : (
+            <Link to="/reviews" className="hreview__row">
+              <span className="rvs__check-icon" aria-hidden="true"><Star size={22} weight="duotone" /></span>
+              <span><b>Worked with me?</b> Leave a quick review. It takes about a minute.</span>
+            </Link>
+          )}
         </section>
-      )}
 
       {/* A header that links carries its chevron on the title itself. */}
       <div className="hsec">

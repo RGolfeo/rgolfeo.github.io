@@ -3,19 +3,17 @@ import { Link } from 'react-router-dom'
 import { Gauge, Robot, Code, ArrowUpRight, CalendarCheck, ArrowsOut } from '@/components/slab'
 import type { Icon } from '@/components/slab'
 import { REVIEWS } from '@/data/reviews'
-import ReviewCard from '@/components/ReviewCard'
 import { callHref, callIsExternal } from '@/lib/booking'
 
 /**
- * Track record (route /track-record, also /testimonials for old links).
+ * Track record (route /track-record).
  *
  * Ryan is new to freelancing, so this page does not pretend to have reviews.
  * It shows what can be checked instead: redrawn screens from current client
  * work (real structure and real totals, private names hidden), the places he
  * has done client work, and an open offer to start with a trial task.
  *
- * Client reviews live in src/data/reviews.ts. With at least one there, the page
- * opens with them and scrolls; until then it is a fixed viewport.
+ * Client reviews have their own page: ReviewsPage, fed by src/data/reviews.ts.
  */
 
 type Proof = {
@@ -97,7 +95,7 @@ export default function TestimonialsGrid() {
   const proof = PROOFS[active]
 
   return (
-    <section className={`pgrid tgrid trk${REVIEWS.length ? ' has-reviews' : ''}`} aria-labelledby="track-title">
+    <section className="pgrid tgrid trk" aria-labelledby="track-title">
       <header className="pgrid__head">
         <span className="pgrid__eyebrow">Track record</span>
         <h1 className="pgrid__title" id="track-title">
@@ -107,17 +105,6 @@ export default function TestimonialsGrid() {
           Seven years of US client work before freelancing, and the work I do now, with private details hidden.
         </p>
       </header>
-
-      {REVIEWS.length > 0 && (
-        <div className="rv-band">
-          <div className="rv-band__head">
-            <h2>What clients say.</h2>
-          </div>
-          <div className="rv-band__list">
-            {REVIEWS.map((r, i) => <ReviewCard key={i} review={r} />)}
-          </div>
-        </div>
-      )}
 
       <div className="home__glass tgrid__glass">
         {/* Left: the proof viewer. */}
@@ -219,6 +206,7 @@ export default function TestimonialsGrid() {
             </div>
           </div>
           <p className="trk__leave">
+            {REVIEWS.length > 0 && <><Link to="/reviews">Read client reviews</Link> · </>}
             Worked with me? <Link to="/review">Leave a review</Link>
           </p>
         </div>

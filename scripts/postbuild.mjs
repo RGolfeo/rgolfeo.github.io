@@ -15,7 +15,8 @@ const ROUTES = {
   services: 'Services',
   showcase: 'Showcase',
   'track-record': 'Track record',
-  testimonials: 'Track record',
+  reviews: 'Reviews',
+  testimonials: 'Reviews',
   about: 'About',
   contact: 'Contact',
   privacy: 'Privacy Policy',
@@ -24,7 +25,7 @@ const ROUTES = {
   review: 'Leave a review',
 }
 for (const [route, label] of Object.entries(ROUTES)) {
-  const url = `${ORIGIN}/${route === 'testimonials' ? 'track-record' : route}`
+  const url = `${ORIGIN}/${route === 'testimonials' ? 'reviews' : route}`
   let page = html
     .replace(/<title>.*?<\/title>/, `<title>${label} - Ryan Golfeo</title>`)
     .replace(/(rel="canonical" href=")[^"]*/, `$1${url}`)

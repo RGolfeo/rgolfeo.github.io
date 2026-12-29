@@ -9,7 +9,6 @@ import AccessMenu from '@/components/AccessMenu'
 import { motionReduced } from '@/lib/a11y'
 import { useLenis, SCROLLER_ID } from '@/hooks/useLenis'
 import { useIsPhone } from '@/hooks/useMediaQuery'
-import { REVIEWS } from '@/data/reviews'
 import { getPerfTier, watchFrameHealth, PERF_TIER_EVENT } from '@/lib/perf'
 
 // Lazy-load HeroCanvas so the 118KB Three.js bundle is fetched only
@@ -18,6 +17,19 @@ import { getPerfTier, watchFrameHealth, PERF_TIER_EVENT } from '@/lib/perf'
 // handles the visual baseline. PageSpeed showed Three.js had 76.6 KiB
 // of unused JS; not loading it at all on mobile is the cleaner fix.
 const HeroCanvas = lazy(() => import('@/components/HeroCanvasV2'))
+
+const HOME_TITLE = 'Ryan Golfeo - Virtual Assistant & Lead Generation'
+const PAGE_TITLES: Record<string, string> = {
+  '/projects': 'Projects',
+  '/services': 'Services',
+  '/showcase': 'Showcase',
+  '/track-record': 'Track record',
+  '/reviews': 'Reviews',
+  '/testimonials': 'Reviews',
+  '/review': 'Leave a review',
+  '/about': 'About',
+  '/contact': 'Contact',
+}
 
 /**
  * The shell. It owns everything that outlives a route change: the contour
@@ -33,7 +45,7 @@ export default function App() {
 
   const { pathname: rawPath } = useLocation()
   const pathname = rawPath.replace(/(.)\/+$/, '$1')
-  const FIXED_ROUTES = ['/', '/projects', '/about', '/contact', ...(REVIEWS.length ? [] : ['/track-record', '/testimonials'])]
+  const FIXED_ROUTES = ['/', '/projects', '/track-record', '/about', '/contact']
   // The review link is one short job: no tab bar over the form on phones.
   const isReview = pathname === '/review'
   const isFixed = FIXED_ROUTES.includes(pathname)
@@ -43,6 +55,7 @@ export default function App() {
   // that header.
   const phone = useIsPhone()
   const panelRef = useRef<HTMLElement>(null)
+  const firstPath = useRef(pathname)
 
   // The panel is the scroller, so a route change has to reset it by hand -
   // the browser only restores scroll on the document.
@@ -50,11 +63,16 @@ export default function App() {
     panelRef.current?.scrollTo({ top: 0, behavior: 'auto' })
   }, [pathname])
 
+  // The tab in the browser names the page the visitor is on.
+  useEffect(() => {
+    const label = PAGE_TITLES[pathname]
+    if (document.documentElement.classList.contains('has-navigated')) document.title = label ? `${label} - Ryan Golfeo` : HOME_TITLE
+  }, [pathname])
+
   // From the first route change on, a page that mounts rises into place
   // (mobile-pass.css). Not on the first load: the intro owns that arrival.
   // Layout effect: set before paint, or the new page shows for one frame at
   // full opacity and then jumps back to start its rise.
-  const firstPath = useRef(pathname)
   useLayoutEffect(() => {
     if (pathname !== firstPath.current) document.documentElement.classList.add('has-navigated')
   }, [pathname])

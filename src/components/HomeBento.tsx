@@ -211,10 +211,10 @@ export default function HomeBento() {
       </Link>
 
       {/* Track record: where the work happened, drifting up a clipped column. */}
-      <Link to="/track-record" className="bento__card bento__card--quotes">
+      <Link to={REVIEWS.length ? '/reviews' : '/track-record'} className="bento__card bento__card--quotes">
         <CardHead
           Icon={Quotes}
-          title="Track record"
+          title={REVIEWS.length ? 'Reviews' : 'Track record'}
           desc={
             REVIEWS.length
               ? 'What clients say, and where I have done the work.'

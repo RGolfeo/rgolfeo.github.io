@@ -13,6 +13,7 @@ const pages = {
   ServicesView: () => import('@/views/ServicesView'),
   ShowcaseView: () => import('@/views/ShowcaseView'),
   TestimonialsGrid: () => import('@/components/TestimonialsGrid'),
+  ReviewsPage: () => import('@/components/ReviewsPage'),
   AboutGrid: () => import('@/components/AboutGrid'),
   ContactGrid: () => import('@/components/ContactGrid'),
 }
@@ -22,6 +23,7 @@ const ShowcaseView = lazy(pages.ShowcaseView)
 const TestimonialsGrid = lazy(pages.TestimonialsGrid)
 const AboutGrid = lazy(pages.AboutGrid)
 const ContactGrid = lazy(pages.ContactGrid)
+const ReviewsPage = lazy(pages.ReviewsPage)
 const ReviewPage = lazy(() => import('@/components/ReviewPage'))
 const Privacy = lazy(() => import('@/components/Privacy'))
 const ToS = lazy(() => import('@/components/ToS'))
@@ -91,11 +93,12 @@ createRoot(container).render(
           <Route path="/services" element={<ServicesView />} />
           <Route path="/showcase" element={<ShowcaseView />} />
           <Route path="/track-record" element={<TestimonialsGrid />} />
-          {/* Old address, kept so links shared before the rename still work. */}
-          <Route path="/testimonials" element={<TestimonialsGrid />} />
+          <Route path="/reviews" element={<ReviewsPage />} />
+          {/* Old address, kept so links shared earlier still work. */}
+          <Route path="/testimonials" element={<ReviewsPage />} />
           <Route path="/about" element={<AboutGrid />} />
           <Route path="/contact" element={<ContactGrid />} />
-          {/* Not in the menu: the link Ryan sends a client after a project. */}
+          {/* The form: linked from Reviews, and sent to clients after a project. */}
           <Route path="/review" element={<ReviewPage />} />
         </Route>
         {/* Standalone pages: their own layout, no rail, document scroll. */}

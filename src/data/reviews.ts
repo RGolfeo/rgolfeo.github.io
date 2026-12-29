@@ -13,8 +13,8 @@
  *     date: 'January 2027',
  *   },
  *
- * With the list empty nothing about reviews shows except the link to the form.
- * From the first row on, Track record opens with them.
+ * With the list empty the Reviews page says it is just getting started. From the
+ * first row on, reviews show there and on Home.
  */
 export type Review = {
   name: string

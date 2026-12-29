@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { ArrowUpRight, CheckCircle, Copy, EnvelopeSimple, PaperPlaneTilt, Star, WarningCircle } from '@/components/slab'
 import { profile } from '@/data/profile'
 import { MAX_NAME, RECIPIENT } from '@/lib/contact'
-import { MAX_REVIEW, guestName, reviewMail, type ReviewDraft } from '@/lib/review'
+import { MAX_REVIEW, guestName, presetStars, reviewMail, type ReviewDraft } from '@/lib/review'
 import { Stars } from './ReviewCard'
 
 /**
@@ -30,8 +30,9 @@ const STARTERS = [
 ]
 
 export default function ReviewPage() {
-  const guest = guestName(useLocation().search)
-  const [d, setD] = useState<ReviewDraft>({ stars: 0, emoji: '', text: '', name: guest, role: '', publish: true })
+  const { search } = useLocation()
+  const guest = guestName(search)
+  const [d, setD] = useState<ReviewDraft>({ stars: presetStars(search), emoji: '', text: '', name: guest, role: '', publish: true })
   const [error, setError] = useState('')
   const [sent, setSent] = useState(false)
   const [copied, setCopied] = useState<'' | 'yes' | 'no'>('')

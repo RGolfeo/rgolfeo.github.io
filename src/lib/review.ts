@@ -40,6 +40,12 @@ export function reviewMail(d: ReviewDraft) {
   }
 }
 
+/** /review?stars=5 arrives from the Reviews page with the rating picked. */
+export function presetStars(search: string): number {
+  const n = Number(new URLSearchParams(search).get('stars'))
+  return Number.isInteger(n) && n >= 1 && n <= 5 ? n : 0
+}
+
 /** /review?for=Courtney greets the client by first name. Letters only. */
 export function guestName(search: string): string {
   const raw = new URLSearchParams(search).get('for') ?? ''
