@@ -25,4 +25,17 @@ export type Review = {
   date?: string
 }
 
-export const REVIEWS: Review[] = []
+export const REVIEWS: Review[] = [
+  {
+    name: 'Courtney',
+    role: 'Founder, MailDay',
+    stars: 5,
+    emoji: '🤩',
+    text: `Ryan was an absolute pleasure to work with! He is professional, organized, communicative, and receptive to feedback. He took the time to understand our business, learn our systems, and handled prospect research, outreach, follow-ups, and CRM management with care.
+
+I particularly appreciated his positive attitude, willingness to learn, and detailed progress updates. He genuinely cares about doing good work and is always looking for ways to improve.
+
+I would happily recommend Ryan to anyone looking for a dependable virtual assistant and would welcome the opportunity to work with him again in the future!`,
+    date: 'December 2026',
+  },
+]
